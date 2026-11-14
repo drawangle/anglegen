@@ -1,0 +1,15 @@
+# サイトの基本情報
+title: "Regular Polygon Generator"
+description: "An online interactive tool to generate regular polygons, view formulas, and copy shapes."
+author: "Your Name"
+
+# サイト全体の言語設定（英語サイトにする場合）
+lang: "en"
+
+# GitHub Pagesで標準的に使われるMarkdownパーサとテーマ
+markdown: kramdown
+theme: minima
+
+# URLの設定（ご自身のGitHub PagesのURLに合わせて変更してください）
+# url: "https://yourusername.github.io"
+# baseurl: "/repository-name"

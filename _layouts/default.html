@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>{% if page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+
+    <!-- Minimaテーマ標準のCSS -->
+    <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+    
+    <!-- ★全ページ共通のレスポンシブ・カスタムCSS -->
+    <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+    
+    <!-- Google AdSense 審査用コード（全ページ共通） -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+    <!-- ★各ページ固有の追加CSS読み込み（必要なページだけ動作） -->
+    {% if page.custom_css %}
+      <link rel="stylesheet" href="{{ page.custom_css | relative_url }}">
+    {% endif %}
+
+    {%- feed_meta -%}
+  </head>
+
+  <body>
+
+    {% include header.html %}
+
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        {{ content }}
+      </div>
+    </main>
+
+    {% include footer.html %}
+
+    <!-- ★各ページ固有の追加JS読み込み（必要なページだけ動作） -->
+    {% if page.custom_js %}
+      <script src="{{ page.custom_js | relative_url }}"></script>
+    {% endif %}
+
+  </body>
+
+</html>

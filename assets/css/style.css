@@ -1,0 +1,42 @@
+/* PC・共通のスタイル */
+.polygon-tool-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* スマホ用のスタイル（画面幅が 600px 以下の場合に適用） */
+@media screen and (max-width: 600px) {
+  .polygon-tool-container {
+    padding: 10px;
+    width: 100%;
+  }
+  
+  /* スマホでは文字サイズを少し小さくするなどの調整 */
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Googleフォームをきれいに収めるコンテナ */
+.google-form-container {
+  width: 100%;
+  max-width: 700px; /* PCで広がりすぎないように最大幅を制限 */
+  margin: 20px auto;  /* 上下に余白を取り、中央寄せにする */
+}
+
+/* iframe自体の幅と高さを調整 */
+.google-form-container iframe {
+  width: 100%;
+  min-height: 850px; /* フォームの入力項目が隠れないよう十分な高さを確保 */
+  border: none;
+}
+
+/* スマホ表示（画面幅600px以下）のときの微調整 */
+@media screen and (max-width: 600px) {
+  .google-form-container {
+    margin: 10px 0;
+  }
+  .google-form-container iframe {
+    min-height: 950px; /* スマホでは縦長になるため高さを少し増やす */
+  }
+}

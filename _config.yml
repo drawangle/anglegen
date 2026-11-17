@@ -18,5 +18,6 @@ header_pages:
   - index.md
   - generator.md
   - about.md
+  - contact.md       # お問合せページを追加
   - privacy-policy.md
   

@@ -11,7 +11,7 @@ If you have any questions, bug reports, or feature requests regarding the Regula
 
 <div class="google-form-container">
   <!-- Googleフォームの共有メニューからコピーしたiframeタグをここに貼り付ける -->
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd.../viewform?embedded=true" width="640" height="900" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfKNcWwOWyrAqOIH0ACu3M69d-9c9yT7E3D7BLiC_anCG-SCQ/viewform?embedded=true" width="640" height="821" frameborder="0" marginheight="0" marginwidth="0">Loading...</iframe>  
 </div>
 
 ---

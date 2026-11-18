@@ -1,41 +1,65 @@
 ---
 layout: default
-title: "Interactive Regular Polygon Generator"
+title: "Regular Polygon & Angle Generator | Interactive Geometry Tool"
+_permalink: /
 lang: "en"
-# このページだけで使う固有のスタイルやスクリプトを指定
 custom_css: "/assets/css/polygon-tool.css"
 custom_js: "/assets/js/polygon-generator.js"
 ---
 
+# Regular Polygon & Angle Generator
 
-# Regular Polygon Generator
+Welcome to the **Interactive Regular Polygon Generator**, a web-based tool designed for designers, educators, and students. Instantly generate, customize, and export precise geometric shapes and specific angles (such as 135-degree angles for octagons) for your projects and studies.
 
-permalink: /
+---
 
-Welcome to the interactive tool for generating, calculating, and exporting regular polygons. 
+## 🛠️ Interactive Tool
 
 <div class="polygon-tool-container">
-  <!-- ここにツールのUIやキャンバスが描画されます -->
-  <div class="control-panel">
-    <label for="sides-input">Number of Sides (3 - 20):</label>
-    <input type="number" id="sides-input" min="3" max="20" value="5">
-  </div>
-  
-  <div class="canvas-output-area">
-    <!-- ツール用のプレビュー表示エリア -->
-    <svg id="polygon-svg" viewBox="0 0 400 400" width="100%" height="100%"></svg>
+  <!-- ここにJavaScriptで動作するツール本体（キャンバスやコントロールパネル）が描画されます -->
+  <div id="polygon-app">
+    <noscript>Please enable JavaScript to use this interactive polygon generator tool.</noscript>
   </div>
 </div>
 
-## Features & Formulas
-
-* **Instant Generation:** Modify the number of sides to instantly recalculate interior angles, side lengths, and circumradius.
-* **Export Options:** Easily copy the generated SVG code or export high-resolution PNG images for your projects.
-
-| Metric | Formula / Description |
-| :--- | :--- |
-| **Interior Angle** | $\frac{(n - 2) \times 180^\circ}{n}$ |
-| **Central Angle** | $\frac{360^\circ}{n}$ |
+<div class="tool-actions" style="margin-top: 15px; text-align: center;">
+  <button id="download-svg-btn" class="btn">Download SVG</button>
+  <button id="copy-code-btn" class="btn">Copy SVG Code</button>
+</div>
 
 ---
-[Switch to Japanese Version (日本語版)](/ja/)
+
+## 📐 Mathematical Background & Formulas
+
+Understanding the geometry behind regular polygons helps in both digital design and academic learning. For any regular polygon with $n$ sides:
+
+* **Interior Angle Formula:**
+  $$\text{Interior Angle} = \frac{(n - 2) \times 180^\circ}{n}$$
+  
+* **Exterior Angle Formula:**
+  $$\text{Exterior Angle} = \frac{360^\circ}{n}$$
+
+For example, a **Regular Octagon** ($n = 8$) has an interior angle of:
+$$\frac{(8 - 2) \times 180^\circ}{8} = \frac{6 \times 180^\circ}{8} = 135^\circ$$
+
+---
+
+## 📊 Regular Polygons Reference Table
+
+| Polygon Name | Sides ($n$) | Interior Angle | Exterior Angle | Common Use / Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| **Equilateral Triangle** | 3 | $60^\circ$ | $120^\circ$ | Tessellations, triangular grids |
+| **Square** | 4 | $90^\circ$ | $90^\circ$ | Standard UI layouts, boxes |
+| **Regular Pentagon** | 5 | $108^\circ$ | $72^\circ$ | Star geometries, badges |
+| **Regular Hexagon** | 6 | $120^\circ$ | $60^\circ$ | Honeycomb patterns, tiles |
+| **Regular Octagon** | 8 | **$135^\circ$** | $45^\circ$ | Stop signs, geometric logos |
+
+---
+
+## 💡 Who Is This Tool For?
+
+1. **For Designers & Creators:** Quickly obtain clean vector shapes and precise angles without opening heavy CAD or design software. Use the SVG export for web design, vector art, and UI wireframing.
+2. **For Students & Teachers:** Visualize polygon properties instantly. Use the reference tables and formulas to check homework or explain geometric theorems in the classroom.
+
+---
+[日本語の解説・ツールページはこちら (/ja/)](/ja/)

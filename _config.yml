@@ -13,11 +13,3 @@ theme: minima
 # URLの設定（ご自身のGitHub PagesのURLに合わせて変更してください）
 # url: "https://yourusername.github.io"
 # baseurl: "/repository-name"
-
-header_pages:
-  - index.md
-  - generator.md
-  - about.md
-  - contact.md       # お問合せページを追加
-  - privacy-policy.md
-  

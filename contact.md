@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Contact Us / お問合せ"
+title: "Contact Us"
 permalink: /contact/
 lang: "en"
 ---

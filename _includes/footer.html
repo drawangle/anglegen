@@ -1,5 +1,5 @@
 <footer class="site-footer h-card">
-  <data class="u-url" href="{{ "/" | relative_url }}"></data>
+  <data class="u-url" href="{{ (page.lang == 'ja' and '/ja/' or '/') | relative_url }}"></data>
 
   <div class="wrapper">
     <div class="footer-col-wrapper">
@@ -8,9 +8,22 @@
       <div class="footer-col footer-col-1">
         <ul class="contact-list">
           <li class="p-name">{{ site.title | escape }}</li>
-          <li><a href="{{ "/privacy-policy/" | relative_url }}">Privacy Policy</a></li>
-          <li><a href="{{ "/contact/" | relative_url }}">Contact / Feedback</a></li>
-          <li><a href="{{ "/ja/" | relative_url }}">日本語版 (Japanese)</a></li>
+          
+          {% if page.lang == 'ja' %}
+            <!-- ========================================== -->
+            <!-- 日本語ページ（/ja/ 配下）用のフッターリンク -->
+            <!-- ========================================== -->
+            <li><a href="{{ "/ja/privacy-policy/" | relative_url }}">プライバシーポリシー</a></li>
+            <li><a href="{{ "/ja/contact/" | relative_url }}">お問合せ / ご意見</a></li>
+            <li><a href="{{ "/" | relative_url }}">🌐 English (英語)</a></li>
+          {% else %}
+            <!-- ========================================== -->
+            <!-- 英語ページ（ルート）用のフッターリンク -->
+            <!-- ========================================== -->
+            <li><a href="{{ "/privacy-policy/" | relative_url }}">Privacy Policy</a></li>
+            <li><a href="{{ "/contact/" | relative_url }}">Contact / Feedback</a></li>
+            <li><a href="{{ "/ja/" | relative_url }}">🌐 日本語 (Japanese)</a></li>
+          {% endif %}
         </ul>
       </div>
 

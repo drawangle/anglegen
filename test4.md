@@ -1,11 +1,12 @@
 ---
 layout: default
 title: "Regular Polygon & Angle Generator | Interactive Geometry Tool"
-_permalink: /
 lang: "en"
 custom_css: "/assets/css/polygon-tool.css"
 custom_js: "/assets/js/polygon-generator.js"
 ---
+
+permalink: /
 
 # Regular Polygon & Angle Generator
 

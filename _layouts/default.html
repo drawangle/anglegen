@@ -20,7 +20,15 @@
 
     <!-- ★各ページ固有の追加CSS読み込み（必要なページだけ動作） -->
     {% if page.custom_css %}
-      <link rel="stylesheet" href="{{ page.custom_css | relative_url }}">
+      {% if page.custom_css.first %}
+        <!-- 配列（複数指定）の場合 -->
+        {% for css_file in page.custom_css %}
+          <link rel="stylesheet" href="{{ css_file | relative_url }}">
+        {% endfor %}
+      {% else %}
+        <!-- 文字列（1つだけ指定）の場合 -->
+        <link rel="stylesheet" href="{{ page.custom_css | relative_url }}">
+      {% endif %}
     {% endif %}
 
     {%- feed_meta -%}
@@ -40,7 +48,7 @@
 
     <!-- ★各ページ固有の追加JS読み込み（必要なページだけ動作） -->
     {% if page.custom_js %}
-      <script src="{{ page.custom_js | relative_url }}"></script>
+      <script type="module" src="{{ page.custom_js | relative_url }}"></script>
     {% endif %}
 
   </body>

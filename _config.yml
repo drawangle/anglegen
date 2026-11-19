@@ -1,6 +1,7 @@
 # サイトの基本情報
 title: "Interactive Angle Visualizer"
-description: "An online interactive tool to generate regular polygons, view formulas, and copy shapes."
+description: "An interactive online angle generator and visualizing tool for designers, students, and creators. Calculate angles, explore formulas, and export SVG vectors easily."
+
 # サイト全体の言語設定（英語サイトにする場合）
 lang: "en"
 

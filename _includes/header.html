@@ -2,7 +2,8 @@
   <div class="wrapper">
     <!-- サイトタイトルも言語によって切り替え可能 -->
     <a class="site-title" rel="author" href="{{ (page.lang == 'ja' and '/ja/' or '/') | relative_url }}">
-      {% if page.lang == 'ja' %}多角形ジェネレーター{% else %}Regular Polygon Generator{% endif %}
+      {% if page.lang == 'ja' %}インタラクティブ角度ジェネレーター{% else %}Interactive Angle Visualizer
+{% endif %}
     </a>
 
     <nav class="site-nav">

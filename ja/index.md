@@ -1,12 +1,13 @@
 ---
 layout: default
 title: "正多角形ジェネレーター"
-permalink: /ja/
 lang: "ja"
 # 必要に応じて日本語版固有のスタイルやスクリプトを指定
 custom_css: "/assets/css/polygon-tool.css"
 custom_js: "/assets/js/polygon-generator.js"
 ---
+
+permalink: /ja/
 
 # 正多角形ジェネレーター
 

@@ -1,0 +1,40 @@
+<head><meta charset="UTF-8"></head>
+<p><a href="../index.html">ホーム</a> | <a href="../about.html">概要</a> | <a href="../privacy.html">プライバシーポリシー</a> | <a href="../contact.html">お問い合わせ</a></p>
+<hr />
+<script>
+svgText = `
+<!-- START -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="232" viewBox="-10 -106 120 116">
+<!--<path stroke="#9C27B0" fill="none" stroke-width="3" d="M49.99 -0.88 A50 50 0 0 0 13.78  -48.07 "/>-->
+<path stroke="#9C27B0" fill="#9C27B0" stroke-width="3" d="M0 0 49.99 -0.88 A50 50 0 0 0 13.78  -48.07 Z"/>
+<path stroke="#9C27B0" fill="none" stroke-width="2" d="M100 0 L0 0  25.88 -96.6 "/>
+<text x="59" y="-45" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="500" dominant-baseline="central" fill="#263238">75°</text>
+</svg>
+<!-- END -->
+`;
+
+console.log(svgText)
+
+const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+const blobURL = URL.createObjectURL(svgBlob);
+
+// 2. スマホで長押しメニューを出すため img 要素を生成
+const resultImg = document.createElement('img');
+resultImg.src = blobURL;
+resultImg.alt = '描画結果';
+
+// CSSでタッチ動作や長押しメニューを阻害しないよう指定
+resultImg.style.webkitTouchCallout = 'default';
+resultImg.style.userSelect = 'auto';
+
+resultImg.onload = () => {
+
+  // 確実に使い終わったURLを解放
+  URL.revokeObjectURL(blobURL);
+  // ここで解放すると、このあと、スマホでファイル保存ができなくなる。
+  // 保存は blobURL が必要らしい。
+
+};
+// <body>に追加して表示
+document.body.appendChild(resultImg);
+</script>

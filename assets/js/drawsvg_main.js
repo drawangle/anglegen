@@ -261,5 +261,10 @@ function get_transformed_vertices(x, y, w, h, lx, ly, th_deg) {
 window.get_transformed_vertices = get_transformed_vertices;
 
 
-
+function getRandomInt(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
+}
+window.getRandomInt = getRandomInt;
 

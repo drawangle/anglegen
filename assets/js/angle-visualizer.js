@@ -173,47 +173,52 @@ const taskList = [
 window.setupGallery = function() {
 
 
-const finalAngle = Degree;
-console.log('setupGallery(): Degree= ', Degree)
-document.getElementById('anydegree').value = Degree // 入力欄の数値を更新する
-//Degree = document.getElementById('anydegree').value;
-document.getElementById('current-angle').textContent = Degree // divに埋めている数値も更新する
+    const finalAngle = Degree;
+    console.log('setupGallery(): Degree= ', Degree)
+    document.getElementById('anydegree').value = Degree // 入力欄の数値を更新する
+    //Degree = document.getElementById('anydegree').value;
+    document.getElementById('current-angle').textContent = Degree // divに埋めている数値も更新する
 
 
 
-draw_nob_tool(Degree); // ページを最初に開いたときのノブを指定の角度に変更
+    draw_nob_tool(Degree); // ページを最初に開いたときのノブを指定の角度に変更
 
-// forEachで実行と後処理を行う
-taskList.forEach(task => {
-    // 1. ラッパー要素の作成
-    const wrapper = document.createElement('div');
-    wrapper.className = 'gallery-item';
-    // 1. style プロパティ経由で背景色を設定する（最も一般的）
-    wrapper.style.backgroundColor = '#ECEFF1'; //Blue Grey 50
-    // id を付与
-    wrapper.id = task.fn.name;
-    // 関数を実行する前にパラメータを設定する
-    task.args[0] = Degree;
-    // 1. 関数を実行して結果を受け取る
-    const result = task.fn(...task.args);
+    // forEachで実行と後処理を行う
+    taskList.forEach(task => {
+        // 1. ラッパー要素の作成
+        const wrapper = document.createElement('div');
+        wrapper.className = 'gallery-item';
+        // 1. style プロパティ経由で背景色を設定する（最も一般的）
+        wrapper.style.backgroundColor = '#ECEFF1'; //Blue Grey 50
+        // id を付与
+        wrapper.id = task.fn.name;
+        // 関数を実行する前にパラメータを設定する
+        task.args[0] = Degree;
+        // 1. 関数を実行して結果を受け取る
+        const result = task.fn(...task.args);
 
-    const buttons = document.createElement('div');
-    buttons.className = 'container'
-    buttons.insertAdjacentHTML(
-    'beforeend',
-    '<button class="copy-svg-btn" data-tooltip="SVGをクリップボードにコピー">To SVG</button>' +
-    '<button class="copy-png-btn" data-tooltip="PNGをクリップボードにコピー">To PNG</button>')
-    wrapper.appendChild(buttons);
+        const buttons = document.createElement('div');
+        buttons.className = 'container'
+        //buttons.insertAdjacentHTML(
+        //'beforeend',
+        //'<button class="copy-svg-btn" data-tooltip="SVGをクリップボードにコピー">To SVG</button>' +
+        //'<button class="copy-png-btn" data-tooltip="PNGをクリップボードにコピー">To PNG</button>')
+        buttons.insertAdjacentHTML(
+        'beforeend',
+        '<button class="copy-svg-btn" data-tooltip="Copy the SVG to the clipboard.>To SVG</button>' +
+        '<button class="copy-png-btn" data-tooltip="Copy the PNG to the clipboard.">To PNG</button>')
+        wrapper.appendChild(buttons);
 
-    // 2. 受け取った結果を使って後処理を行う
-    wrapper.appendChild(result);
-    gallery.appendChild(wrapper);
-});
+        // 2. 受け取った結果を使って後処理を行う
+        wrapper.appendChild(result);
+        gallery.appendChild(wrapper);
+    });
 
-console.log('setupGallery end', Degree)
+    console.log('setupGallery end', Degree)
 
 };
 
+window.Degree;
 function setDegree(deg) {
     Degree = Number(deg); // 角度をこの数値に変更する
     document.getElementById("current-angle-start").textContent = 0; //開始角度は0に戻しておく
@@ -223,113 +228,128 @@ function setDegree(deg) {
 
 //function updateGallery() {
 window.updateGallery = function() {
-console.log('updateGallery()_0: Degree', Degree, ' ,paramDegree:', window.paramDegree)
-Degree = +document.getElementById('anydegree').value;
-//console.log('updateGallery', Degree)
-console.log('updateGallery()_1: Degree', Degree, ' ,paramDegree:', window.paramDegree)
+    console.log('updateGallery()_0: Degree', Degree, ' ,paramDegree:', window.paramDegree)
+    Degree = +document.getElementById('anydegree').value;
+    //console.log('updateGallery', Degree)
+    console.log('updateGallery()_1: Degree', Degree, ' ,paramDegree:', window.paramDegree)
 
-if (isValidDegree(window.paramDegree)){
-    // #ハッシュが数字なので角度が指定されている。
-    console.log('updateGallery()_3: hash is degree Number', window.paramDegree )
-    setDegree(window.paramDegree);
-}
-
-// paramDegree が数字でなく角度種別の場合
-if (window.paramDegree == 'acute-angle') {
-    draw_nob_tool(45, 0);
-    setDegree(45);
-    inputEl.value = '鋭角'
-    taskList.forEach(task => {
-    task.args[0] = getRandomInt(1, 90); //ランダムな角度 鋭角
-    task.args[2] = 0; // start=0
-    });
-}
-else if (window.paramDegree == 'right-angle') {
-    draw_nob_tool(90, 0);
-    setDegree(90);
-    inputEl.value = '直角'
-    taskList.forEach(task => {
-    task.args[0] = 90; //90度 鋭角
-    task.args[2] = 0; // start=0
-    });
-}
-else if (window.paramDegree == 'obtuse-angle') {
-    draw_nob_tool(135, 0);
-    setDegree(135);
-    inputEl.value = '鈍角'
-    taskList.forEach(task => {
-    task.args[0] = getRandomInt(91, 180); //ランダムな角度 鈍角
-    task.args[2] = 0; // start=0
-    });
-}
-else if (window.paramDegree == 'reflex-angle') {
-    draw_nob_tool(210, 0);
-    setDegree(210);
-    inputEl.value = '優角'
-    taskList.forEach(task => {
-    task.args[0] = getRandomInt(181, 360); //ランダムな角度 優角
-    task.args[2] = 0; // start=0
-    });
-}
-else if (window.paramDegree == 'minor-angle') {
-    draw_nob_tool(60, 0);
-    setDegree(60);
-    inputEl.value = '劣角'
-    taskList.forEach(task => {
-    task.args[0] = getRandomInt(1, 180); //ランダムな角度 劣角
-    task.args[2] = 0; // start=0
-    });
-}
-else if (window.paramDegree == 'straight-angle') {
-    draw_nob_tool(180, 0);
-    setDegree(180);
-    inputEl.value = '平角'
-    taskList.forEach(task => {
-    task.args[0] = 180; //180度 平角
-    task.args[2] = 0; // start=0
-    });
-}
-else if (window.paramDegree == 'full-angle') {
-    setDegree(360);
-    draw_nob_tool(360, 0);
-    inputEl.value = '周角'
-    taskList.forEach(task => {
-    task.args[0] = 360; //360度 周角
-    task.args[2] = 0; // start=0
-    });
-}
-else{
-    taskList.forEach(task => {
-    // パラメータ Degree を更新する
-    task.args[0] = Degree;
-    if (task.args.length >= 3) {
-        task.args[2] = +document.getElementById("current-angle-start").textContent;
+    if (isValidDegree(window.paramDegree)){
+        // #ハッシュが数字なので角度が指定されている。
+        console.log('updateGallery()_3: hash is degree Number', window.paramDegree )
+        setDegree(window.paramDegree);
     }
+
+    // 入力欄に文字を表示したい。
+    //let inputEl = document.getElementById('anydegree');
+    let inputEl = {};
+    // paramDegree が数字でなく角度種別の場合
+    if (window.paramDegree == 'acute-angle') {
+        draw_nob_tool(20, 0);
+        setDegree(20);
+        inputEl.value = '鋭角'
+        taskList.forEach(task => {
+        task.args[0] = getRandomInt(1, 90); //ランダムな角度 鋭角
+        task.args[2] = 0; // start=0
+        });
+        //console.log('ランダムな角度 鋭角', taskList[0].args[0]);
+    }
+    else if (window.paramDegree == 'right-angle') {
+        draw_nob_tool(90, 0);
+        setDegree(90);
+        inputEl.value = '直角'
+        taskList.forEach(task => {
+        task.args[0] = 90; //90度 鋭角
+        task.args[2] = 0; // start=0
+        });
+    }
+    else if (window.paramDegree == 'obtuse-angle') {
+        draw_nob_tool(110, 0);
+        setDegree(110);
+        inputEl.value = '鈍角'
+        taskList.forEach(task => {
+        task.args[0] = getRandomInt(91, 180); //ランダムな角度 鈍角
+        task.args[2] = 0; // start=0
+        });
+    }
+    else if (window.paramDegree == 'reflex-angle') {
+        draw_nob_tool(290, 0);
+        setDegree(290);
+        inputEl.value = '優角'
+        taskList.forEach(task => {
+        task.args[0] = getRandomInt(181, 360); //ランダムな角度 優角
+        task.args[2] = 0; // start=0
+        });
+    }
+    else if (window.paramDegree == 'minor-angle') {
+        draw_nob_tool(70, 0);
+        setDegree(70);
+        inputEl.value = '劣角'
+        taskList.forEach(task => {
+        task.args[0] = getRandomInt(1, 180); //ランダムな角度 劣角
+        task.args[2] = 0; // start=0
+        });
+    }
+    else if (window.paramDegree == 'straight-angle') {
+        draw_nob_tool(180, 0);
+        setDegree(180);
+        inputEl.value = '平角'
+        taskList.forEach(task => {
+        task.args[0] = 180; //180度 平角
+        task.args[2] = 0; // start=0
+        });
+    }
+    else if (window.paramDegree == 'full-angle') {
+        setDegree(360);
+        draw_nob_tool(360, 0);
+        inputEl.value = '周角'
+        taskList.forEach(task => {
+        task.args[0] = 360; //360度 周角
+        task.args[2] = 0; // start=0
+        });
+    }
+    else{
+        taskList.forEach(task => {
+        // パラメータ Degree を更新する
+        task.args[0] = Degree;
+        if (task.args.length >= 3) {
+            task.args[2] = +document.getElementById("current-angle-start").textContent;
+        }
+        });
+        draw_nob_tool(Degree, +document.getElementById("current-angle-start").textContent)
+    }
+    inputEl.paramDegree = window.paramDegree;
+    window.paramDegree = '';
+
+
+    //最新の degree でSVGを再作成する
+    taskList.forEach(task => {
+        //console.log('updateGallery', task.fn.name)
+        const wrapper = document.getElementById(task.fn.name);
+        var oldElement = wrapper.lastChild;
+        // パラメータ Degree を更新する
+        //task.args[0] = Degree;
+        //if (task.args.length >= 3) {
+        //    task.args[2] = +document.getElementById("current-angle-start").textContent;
+        //}
+
+        // 1. 関数を実行して結果を受け取る
+        const result = task.fn(...task.args);
+        wrapper.removeChild(oldElement);
+        wrapper.appendChild(result);
+        //console.log('updateGallery task end', task.fn.name)
     });
-    draw_nob_tool(Degree, +document.getElementById("current-angle-start").textContent)
-}
-window.paramDegree = '';
+    console.log('updateGallery end', Degree);
 
-
-//最新の degree でSVGを再作成する
-taskList.forEach(task => {
-    //console.log('updateGallery', task.fn.name)
-    const wrapper = document.getElementById(task.fn.name);
-    var oldElement = wrapper.lastChild;
-    // パラメータ Degree を更新する
-    //task.args[0] = Degree;
-    //if (task.args.length >= 3) {
-    //    task.args[2] = +document.getElementById("current-angle-start").textContent;
-    //}
-
-    // 1. 関数を実行して結果を受け取る
-    const result = task.fn(...task.args);
-    wrapper.removeChild(oldElement);
-    wrapper.appendChild(result);
-    //console.log('updateGallery task end', task.fn.name)
-});
-console.log('updateGallery end', Degree)
-
+    if (inputEl.value) {
+        document.getElementById('anydegree').value = '';
+        if (document.getElementById('control-label').textContent == "Input Number") {
+            // 英語の場合
+            document.getElementById('anydegree').placeholder = inputEl.paramDegree.replace(/\-/g, " ");;
+            console.log('window.paramDegree', inputEl.paramDegree);
+        } else {
+            document.getElementById('anydegree').placeholder = inputEl.value;
+        }
+    }
 };
 
 
@@ -341,11 +361,18 @@ console.log('updateGallery end', Degree)
 // 2. グローバル変数の設定（元のコードの再現）
 const mes = {};
 window.mes = mes;
+/*
 mes["tosvg_success"] = "SVGコードがクリップボードにコピーされました。";
 mes["topng_success"] = "画像がクリップボードにコピーされました！他のアプリに貼り付けることができます。";
 mes["copy_error"] = "コピーに失敗しました";
 mes["svg_notfound"] = "SVG要素が見つかりません。";
 mes["png_error"] = "PNGへの変換に失敗しました。";
+*/
+mes["tosvg_success"] = "The SVG code has been copied to the clipboard!";
+mes["topng_success"] = "The image has been copied to the clipboard! You can paste it into other apps.";
+mes["copy_error"] = "Copy failed:";
+mes["svg_notfound"] = "SVG element not found.";
+mes["png_error"] = "Conversion to PNG failed.";
 
 
 // もし他のファイルから angle_gen_04 を呼ぶ必要がある場合は window に登録しておく

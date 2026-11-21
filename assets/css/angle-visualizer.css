@@ -57,3 +57,114 @@ html {
   scroll-behavior: smooth;
 }
 
+
+
+
+/* 角度リンク一覧テーブルのコンパクト化 */
+.angle-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* 列幅を予測しやすくして余白の暴走を防ぐ */
+  font-size: 0.875rem;
+}
+
+.angle-matrix-table th,
+.angle-matrix-table td {
+  padding: 0.45rem 0.4rem; /* セル内の余白を抑えてコンパクトに */
+  border: 1px solid #d0d7de;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+/* 1列目（Angle Name）と2列目（Category）はコンパクトな幅に固定 */
+.angle-matrix-table th:nth-child(1),
+.angle-matrix-table td:nth-child(1) {
+  width: 24%;
+}
+
+.angle-matrix-table th:nth-child(2),
+.angle-matrix-table td:nth-child(2) {
+  width: 20%;
+}
+
+/* 3列目（1°–180° リンク列）に残りの56%を割り当て、折り返して詰める */
+.angle-matrix-table th:nth-child(3),
+.angle-matrix-table td:nth-child(3) {
+  width: 56%;
+}
+
+/* リンク群を折り返し表示して余白を最小限に */
+.angle-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.35rem; /* 縦の隙間・横の隙間を最小限に */
+  line-height: 1.2;
+}
+
+.angle-links a {
+  display: inline-block;
+  padding: 0.12rem 0.25rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.angle-links a:hover,
+.angle-links a:focus-visible {
+  background-color: #eef3f8;
+  text-decoration: underline;
+}
+
+/* 375px〜430px前後のスマホ向け微調整 */
+@media (max-width: 480px) {
+  .angle-matrix-table {
+    font-size: 0.8rem;
+  }
+
+  .angle-matrix-table th,
+  .angle-matrix-table td {
+    padding: 0.35rem 0.3rem;
+  }
+
+  .angle-matrix-table th:nth-child(1),
+  .angle-matrix-table td:nth-child(1) {
+    width: 16%;
+  }
+
+  .angle-matrix-table th:nth-child(2),
+  .angle-matrix-table td:nth-child(2) {
+    width: 18%;
+  }
+
+  .angle-matrix-table th:nth-child(3),
+  .angle-matrix-table td:nth-child(3) {
+    width: 66%;
+  }
+
+  .angle-links {
+    gap: 0.15rem 0.22rem;
+  }
+
+  .angle-links a {
+    padding: 0.1rem 0.18rem;
+    font-size: 0.72rem;
+  }
+
+  .angle-matrix-table180 {
+    font-size: 0.8rem;
+  }
+  .angle-matrix-table180 th,
+  .angle-matrix-table180 td {
+    padding: 0.35rem 0.3rem;
+  }
+  .angle-matrix-table180 th:nth-child(1),
+  .angle-matrix-table180 td:nth-child(1) {
+    width: 16%;
+  }
+  .angle-matrix-table180 th:nth-child(2),
+  .angle-matrix-table180 td:nth-child(2) {
+    width: 84%;
+  }
+
+
+}

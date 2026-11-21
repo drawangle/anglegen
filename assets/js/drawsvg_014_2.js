@@ -105,7 +105,7 @@ export function drawsvg_014_2(degree, frameR, start) {
             A(frameR, (degree > 180) ? 1 : 0, 1 - clockwise, sx, sy) + ' Z'
     });
     if (degree >= 360) {
-        p = drawCircle(0, 0, frameR, fill = "url(#acrylic-gradient)", stroke_width = 1)
+        p = drawCircle(0, 0, frameR, "url(#acrylic-gradient)", 1)
     }
 
     //<!-- エッジ（ストローク）をわずかに残す -->#B2EBF2

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="290.0" height="232.0" viewBox="-110.0 -122.0 290.0 232.0">
+<defs>
+</defs>
+<g>
+<path d="M6.12e-15 -100.0L78.18 -62.34L97.49 22.25L43.38 90.09L-43.38 90.09L-97.49 22.25L-78.18 -62.34Z" fill="none" stroke="#FF5722" stroke-width="1" />
+<circle cx="6.12e-15" cy="-100.0" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="78.18" cy="-62.34" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="97.49" cy="22.25" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="43.38" cy="90.09" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="-43.38" cy="90.09" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="-97.49" cy="22.25" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="-78.18" cy="-62.34" r="0.66" fill="#F44336" stroke="none" />
+<circle cx="0" cy="0" r="1.33" fill="#F44336" stroke="none" />
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400">
+<text x="-10" y="-52" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#263238">Regular Heptagon</text>
+<text x="23" y="25" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#263238">Central Angle</text>
+<text x="110" y="-88.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#263238">Circumcircle</text>
+</g>
+<path d="M78.18 -62.34 L0 0 97.49 22.25" fill="none" stroke="#009688" stroke-width="0.5" />
+<path d="M17.89 -2.39L19.49 4.45 22.31 -1.98M20.96 -7.89L15.63 -12.46 17.15 -5.60M19.49 4.45A20.0 20.0 0 0 0 15.63 -12.46" fill="none" stroke="#009688" stroke-width="2" stroke-linejoin="round" transform="translate(0,0)" />
+<path d="M20.0 -5.0 H33.33 V14.56" fill="none" stroke="#009688" stroke-width="0.5" />
+<circle cx="0" cy="0" r="100" fill="none" stroke="#F44336" stroke-width="2" />
+<path d="M100 -76 V-36.39 L93.96 -34.20" fill="none" stroke="#009688" stroke-width="0.5" />
+<g transform="translate(43.38 90.09)" font-family="Arial, Helvetica, sans-serif" font-weight="400">
+<path d="M0 0H86.77" fill="none" stroke="#009688" stroke-width="0.5" />
+<path d="M-86.77 0H0L54.10 -67.84" fill="none" stroke="#FF5722" stroke-width="1" />
+<circle cx="-86.77" cy="0" r="3" fill="#E91E63" stroke="none" />
+<circle cx="0" cy="0" r="3" fill="#E91E63" stroke="none" />
+<circle cx="54.10" cy="-67.84" r="3" fill="#E91E63" stroke="none" />
+<path d="M5.60 -17.15L12.46 -15.63 7.89 -20.96M-21.31 -6.90L-20.0 -2.44e-15 -16.91 -6.31M12.46 -15.63A20.0 20.0 0 0 0 -20.0 -2.44e-15" fill="none" stroke="#E91E63" stroke-width="2" stroke-linejoin="round" transform="translate(0,0)" />
+<text x="-44.67" y="-28" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#263238">Interior Angle</text>
+<path d="M16.91 -6.31L20.0 0.0 21.31 -6.90M18.68 -12.36L12.46 -15.63 15.47 -9.28M20.0 0.0A20.0 20.0 0 0 0 12.46 -15.63" fill="none" stroke="#009688" stroke-width="2" stroke-linejoin="round" transform="translate(0,0)" />
+<text x="80" y="-12" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#263238">Exterior Angle</text>
+</g>
+</g>
+</svg>

@@ -110,8 +110,9 @@
     background-color: #ffffff;
 }
 #anydegree::placeholder {
-    color: #ccc; /* 薄いグレー */
+    color: #adadad; /* 薄いグレー */
     opacity: 1;  /* Firefox対策（デフォルトで透明度が下がっているのをリセット） */
+    font-size: 19px; /* プレースホルダーだけのサイズ */
 }
 
 /* クリア用の×ボタン */

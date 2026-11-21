@@ -6,20 +6,20 @@
 /////////////////////////////////////////
 async function copySvgAsCode(target_id) {
     try {
-    // SVG要素をテキスト文字列（<svg>...</svg>）に変換
-    const serializer = new XMLSerializer();
-    const svgElement = document.getElementById(target_id);
+        // SVG要素をテキスト文字列（<svg>...</svg>）に変換
+        const serializer = new XMLSerializer();
+        const svgElement = document.getElementById(target_id);
 
-    const svgString = serializer.serializeToString(svgElement);
+        const svgString = serializer.serializeToString(svgElement);
 
-    // クリップボードにテキストとして書き込み
-    await navigator.clipboard.writeText(svgString);
-    //alert(mes["tosvg_success"]);
-    // alert() の代わりにトースト表示関数を呼ぶ（2秒後に消去）
-    showToast(mes["tosvg_success"], 2000);
+        // クリップボードにテキストとして書き込み
+        await navigator.clipboard.writeText(svgString);
+        //alert(mes["tosvg_success"]);
+        // alert() の代わりにトースト表示関数を呼ぶ（2秒後に消去）
+        showToast(mes["tosvg_success"], 2000);
 
     } catch (err) {
-    console.error(mes["copy_error"], err);
+        console.error(mes["copy_error"], err);
     }
 }
 
@@ -72,75 +72,73 @@ const pxscale = 2; // 2倍の解像度（3倍なら 3）
 /////////////////////////////////////////
 async function copySvgToClipboardAsPng(target_id) {
     try {
-    // 1. クリップボードへの書き込みを即座に開始（スマホのセキュリティ対策）
-    const item = new ClipboardItem({
-        "image/png": new Promise((resolve, reject) => {
-        
-        // ① SVG要素を取得してBlob化
-        const svg = document.getElementById(target_id);
-        if (!svg) {
-            reject(new Error(mes["svg_notfound"]));
-            return;
-        }
-        
-        // サイズ（viewBoxまたは属性から取得、デフォルト400）
-        const width = svg.viewBox?.baseVal?.width || svg.width?.baseVal?.value || 400;
-        const height = svg.viewBox?.baseVal?.height || svg.height?.baseVal?.value || 400;
-        
-        const svgString = new XMLSerializer().serializeToString(svg);
-        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-        const blobURL = URL.createObjectURL(svgBlob);
-        
-        // ② SVGを一度Imageオブジェクトに読み込ませる
-        const img = new Image();
-        img.src = blobURL;
-        
-        img.onload = () => {
-            // ③ 読み込み完了後、メモリ上にCanvasを作成して描画
-            const canvas = document.createElement('canvas');
-            // 1. Canvas のピクセルサイズを高解像度化（倍にする）
-            canvas.width = width * pxscale;
-            canvas.height = height * pxscale;
+        // 1. クリップボードへの書き込みを即座に開始（スマホのセキュリティ対策）
+        const item = new ClipboardItem({
+            "image/png": new Promise((resolve, reject) => {
             
-            const ctx = canvas.getContext('2ctx' in window ? '2d' : '2d'); // 一般的な2Dコンテキスト
-            
-            // 2. 描画品質の設定（輪郭を綺麗に引き伸ばす）
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-
-            // 3. 描画コンテキスト自体をスケールアップ
-            ctx.scale(pxscale, pxscale);
-            
-            ctx.drawImage(img, 0, 0, width, height);
-            
-            // ④ CanvasからPNGのBlobを取り出してPromiseを解決（resolve）
-            canvas.toBlob((pngBlob) => {
-            URL.revokeObjectURL(blobURL); // メモリ解放
-            if (pngBlob) {
-                resolve(pngBlob);
-            } else {
-                reject(new Error(mes["png_error"]));
+            // ① SVG要素を取得してBlob化
+            const svg = document.getElementById(target_id);
+            if (!svg) {
+                reject(new Error(mes["svg_notfound"]));
+                return;
             }
-            }, "image/png");
-        };
-        
-        img.onerror = (err) => {
-            URL.revokeObjectURL(blobURL);
-            reject(err);
-        };
-        })
-    });
+            
+            // サイズ（viewBoxまたは属性から取得、デフォルト400）
+            const width = svg.viewBox?.baseVal?.width || svg.width?.baseVal?.value || 400;
+            const height = svg.viewBox?.baseVal?.height || svg.height?.baseVal?.value || 400;
+            
+            const svgString = new XMLSerializer().serializeToString(svg);
+            const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const blobURL = URL.createObjectURL(svgBlob);
+            
+            // ② SVGを一度Imageオブジェクトに読み込ませる
+            const img = new Image();
+            img.src = blobURL;
+            
+            img.onload = () => {
+                // ③ 読み込み完了後、メモリ上にCanvasを作成して描画
+                const canvas = document.createElement('canvas');
+                // 1. Canvas のピクセルサイズを高解像度化（倍にする）
+                canvas.width = width * pxscale;
+                canvas.height = height * pxscale;
+                
+                const ctx = canvas.getContext('2ctx' in window ? '2d' : '2d'); // 一般的な2Dコンテキスト
+                
+                // 2. 描画品質の設定（輪郭を綺麗に引き伸ばす）
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
 
-    // 2. クリップボードへ書き込みを実行
-    await navigator.clipboard.write([item]);
-    //alert(mes["topng_success"]);
-    // alert() の代わりにトースト表示関数を呼ぶ（2秒後に消去）
-    showToast(mes["topng_success"], 2000);
+                // 3. 描画コンテキスト自体をスケールアップ
+                ctx.scale(pxscale, pxscale);
+                
+                ctx.drawImage(img, 0, 0, width, height);
+                
+                // ④ CanvasからPNGのBlobを取り出してPromiseを解決（resolve）
+                canvas.toBlob((pngBlob) => {
+                URL.revokeObjectURL(blobURL); // メモリ解放
+                if (pngBlob) {
+                    resolve(pngBlob);
+                } else {
+                    reject(new Error(mes["png_error"]));
+                }
+                }, "image/png");
+            };
+            
+            img.onerror = (err) => {
+                URL.revokeObjectURL(blobURL);
+                reject(err);
+            };
+            })
+        });
 
-
+        // 2. クリップボードへ書き込みを実行
+        await navigator.clipboard.write([item]);
+        //alert(mes["topng_success"]);
+        // alert() の代わりにトースト表示関数を呼ぶ（2秒後に消去）
+        showToast(mes["topng_success"], 2000);
     } catch (err) {
-    console.error("Copying to the clipboard failed, or your browser does not support this feature.", err);
-    alert(mes["copy_error"]);
+        console.error("Copying to the clipboard failed, or your browser does not support this feature.", err);
+        alert(mes["copy_error"]);
     }
 }
 

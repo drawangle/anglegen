@@ -1,0 +1,405 @@
+/* PC用の基本指定 */
+/*    width: 100%;*/
+#setDegreeFrame {
+    height: 320px; 
+    border: 0;
+    /* 親要素自体を中央寄せしたい場合は以下を追加（任意） */
+    margin: 0 auto;
+}
+/* スマホ用（画面幅768px以下の場合） */
+@media (max-width: 768px) {
+        #setDegreeFrame {
+        width: 70%; /* スマホ画面のコンテンツの高さに合わせて調整 */
+        height: 200px; 
+        }
+
+        /* SVG自体のレスポンシブ設定 */
+        .gallery-item svg{
+        width: 100%;
+        
+        height: auto;
+        /*max-height: 240px;*/  /* 例: 最大高さを240pxに制限 */
+        
+        object-fit: contain;  /* ※全体を表示させたい場合 */
+        display: block;      /* インラインブロック特有の下部余白を解除 */
+        }
+
+        body {
+            padding:1.5em;
+        }
+
+}
+
+.clipped-img1 {
+  clip-path: polygon(
+    calc(50% - 200px) 0px,   /* 左上 */
+    calc(50% + 200px) 0px,   /* 右上 */
+    calc(50% + 200px) 200px, /* 右下 */
+    calc(50% - 200px) 200px  /* 左下 */
+  );
+} 
+.clipped-img2 {
+  width: 400px;  /* 表示したい幅 */
+  height: 230px; /* 表示したい高さ */
+  object-fit: cover; 
+  object-position: -0px -0px; /* 見せたい位置（座標）をずらす */
+}
+.clipped-img3 {
+  /*width: 400px;*/         /* 最終的に表示したい横幅 */
+  height: 200px;        /* 最終的に表示したい縦幅 */
+  object-fit: cover;    /* アスペクト比を保ったまま枠に合わせる */
+  object-position: top; /* 上端中央を基準にして切り抜く */
+}
+/* 1. 外枠を 400x200px に固定し、はみ出た部分を非表示にする */
+.img-wrapper {
+  /*width: 400px;*/
+  height: 200px;
+  overflow: hidden; /* これで400x200の形にマスクされる */
+}
+
+/* 2. 画像の基準位置を上端中央にし、拡大をかける */
+.zoomed-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center; /* 上端中央を基準にする */
+  
+  transform: scale(1.5);       /* 1.5倍に拡大（数値を変えれば倍率が変わる） */
+  transform-origin: top center; /* 拡大の軸も上端中央に合わせる */
+}
+
+
+
+
+/* 親領域（基準となるコンテナ。position: relative が必要です） */
+.parent-area {
+    position: relative;
+    width: fit-content; /*→ 子要素に合わせて 300px*/
+    margin: 0 auto; /* 外側の領域の中央に配置 */
+
+    /*width: 100%;
+    max-width: 300px; */  /* 必要に応じて調整 */
+    /*height: 400px; */   /* 高さは実際のレイアウトに合わせて変更してください */
+    /*max-height: 400px;*/
+}
+
+/* 共通のボタン・アイコン調整 */
+.icon-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* --- 左下のコンテナ --- */
+.container-left {
+    position: absolute;
+    bottom: 2px;
+    left: 0;      /* 左端に固定 */
+    z-index: 10;
+}
+
+/* --- 右下のコンテナ --- */
+.container-right {
+    position: absolute;
+    bottom: 2px;
+    right: 0;     /* 右端に固定 */
+    z-index: 10;
+}
+
+/* ホバー時のバックグラウンド（操作性を高めるため） */
+.icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05); /* うっすらグレーにする */
+  /*  background-color: #EF6C00;*/ /* 少し濃い青に */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* 影を強くして、より浮き上がらせる */
+
+}
+/* アクセシビリティ対応（画面上のテキストを隠す） */
+.icon-btn {
+  font-size: 0; /* 文字を非表示にする */
+}
+
+/* ホバー時の挙動 */
+.icon-btn:hover::after {
+  opacity: 1;
+  visibility: visible;
+  /* カーソルを乗せてから0.6秒後に表示（時間を変えたい場合はここを調整） */
+  transition-delay: 0.6s; 
+}
+
+
+
+/* ツールチップ（吹き出し）の作成 */
+.icon-btn::after {
+  content: attr(data-tooltip); /* HTMLのdata-tooltip属性の文字を表示 */
+  position: absolute;
+  top: 100%;                  /* ボタンのすぐ下に配置 */
+  /*left: 0%; */                 /* 右下に寄せる基準位置 */
+  margin-top: 6px;            /* ボタンとの隙間 */
+  
+  /* デザイン・レイアウト */
+  white-space: nowrap;        /* 改行防止 */
+  font-size: 9px;            /* 小さめの文字 */
+  line-height: 1;
+  color: #fff;
+  background-color: #333;     /* ダークな背景色 */
+  padding: 4px 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+  /* アニメーションとディレイの設定 */
+  opacity: 0;                 /* 初期状態は透明 */
+  visibility: hidden;         /* 初期状態は非表示（クリック邪魔防止） */
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition-delay: 0s;       /* カーソルが外れた時はすぐに消す */
+  
+  pointer-events: none;       /* ツールチップ自体がマウス反応しないようにする */
+  z-index: 10;
+}
+
+.container-left .icon-btn::after {
+  left: 0%;                  /* 右下に寄せる基準位置 */
+}
+.container-right .icon-btn::after {
+  right: 0%;                  /* 右下に寄せる基準位置 */
+}
+
+
+
+
+/* SVG本体（親要素の幅に合わせて100%可変する） */
+#arc-slider {
+    display: block;      /* 下部の不要な隙間（隙間問題）を防止 */
+    width: 100%;         /* 親要素の幅いっぱいに広げる */
+    height: 100%;        /* 親要素の高さ（PC:320px, スマホ:260px）いっぱいに広げる */
+    /*width: 100%;*/
+    /*height: 200pt;*/
+    cursor: pointer;
+    touch-action: none; /* スマホでのスクロールを防止し、ドラッグを優先 */
+}
+
+
+/* SVGエリアのラッパー（画面サイズに応じて自動縮小、正方形を維持） */
+.svg-wrapper {
+    position: relative;     /* ★重要：これを基準にして子要素を浮かせる */
+    width: 98%;
+    /*aspect-ratio: 1 / 1;*/
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none; /* ドラッグ中のテキスト選択を防止 */
+    border: 0.5px solid #333;
+}
+.svgarc  {
+    width: 350px;
+    margin: 10px auto;
+}
+.inputtext {
+    width: 350px;
+    margin: 10px auto;
+}
+
+
+/* コントロールエリア（入力欄など） */
+.control-panel {
+    width: 98%;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: 10px;
+    /*border: 0.5px solid #333;*/
+}
+
+.control-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: bold;
+}
+
+/* 1. 入力欄とボタンを包むコンテナ（基準になる箱） */
+.input-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* 入力欄のスマホ向け最適化スタイル */
+#anydegree {
+    font-size: 28px; /* スマホでも見やすい大きな文字 */
+    font-weight: bold;
+    width: 8ch;
+    padding: 10px;
+    padding-right: 10px; /* ×ボタン用の余白 */
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* 入力欄にフォーカスが当たったときの色変更 */
+#anydegree:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+}
+#anydegree::placeholder {
+    color: #ccc; /* 薄いグレー */
+    opacity: 1;  /* Firefox対策（デフォルトで透明度が下がっているのをリセット） */
+}
+
+/* クリア用の×ボタン */
+#clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0;
+    display: none; /* 初期は非表示 */
+    line-height: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* --- 今回設計した .direction および select のCSS --- */
+.direction {
+  display: inline-flex;
+  height: 100%;
+}
+
+.direction select {
+  z-index: 10;
+  /* フォントとデザインを入力欄（#anydegree）に合わせる */
+  font-size: 28px;
+  font-weight: bold;
+  color: #1e293b;
+  background-color: #f8fafc;
+  
+  /* 枠線と角丸を入力欄と統一 */
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  
+  /* 内側の余白調整 */
+  padding: 10px 16px;
+  padding-right: 36px; /* ドロップダウン矢印用の余白 */
+  
+  /* 高さのズレを防ぐための設定 */
+  box-sizing: border-box;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+
+  /* OSごとのデフォルトデザインをリセットしてカスタム矢印を表示 */
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.direction select:focus {
+  border-color: #3b82f6;
+}
+
+
+
+/* 左上に配置するリンクのスタイル */
+#svg-gallery .back-to-top {
+  position: absolute;
+  top: 8px;           /* 上からの距離（調整可能） */
+  left: 8px;          /* 左からの距離（調整可能） */
+  z-index: 10;        /* SVGなどの描画要素より前面に表示させる */
+  
+  /* 見栄えの調整（お好みに合わせてカスタマイズしてください） */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1;
+  padding: 4px 8px;
+  background-color: rgba(255, 255, 255, 0.8); /* 背景を透けさせて読みやすくする */
+  border-radius: 4px;
+}
+
+#svg-gallery .back-to-top:hover {
+  color: #007bff;
+  background-color: #fff;
+}
+
+
+/* header */
+.header-wrap .cont,
+.header-nav-wrap .cont {
+  background: #e3ebec;
+  padding: 2px;
+  /*height: 600px;*/
+  height: 100%;
+}
+
+
+table th, table td {
+    border: 1px solid #dfe2e5;
+    padding: 4px 4px;
+}
+
+
+/* CSS */
+.header-nav-wrap {
+  width: 100%;
+}
+/*
+.header-nav-wrap .logo {
+  color: #FF6D00;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 15px;
+}*/
+.header-nav-wrap nav {
+  /*background: #FF6D00;*/
+  position: sticky; /*/ ★*/
+  top: 0;           /*/ ★*/
+}
+
+.header-nav-wrap ul {
+  background: #FF6D00;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+}
+.header-nav-wrap ul li {
+  background: #FF6D00;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  text-align: center;
+  height: 100%;
+}
+.header-nav-wrap ul li + li {
+  border-left: 1px solid #fff;
+}

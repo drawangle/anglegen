@@ -417,7 +417,7 @@ For a deeper dive into how I combined **Matplotlib**, **SymPy**, and **drawsvg**
 This article covered **Angle Simulator** development process, with a focus on SVG rendering. This approach works well for building lightweight mathematical or graphical web apps.
 Additional technical details are available in the related articles below. More tools will be added over time!
 
-- [Interactive Angle Generator](/anglegen_4)
+- [Interactive Angle Visualizer](/anglegen_4)
 - [Angle Simulator](/spiral_1)
 - [SVG to PNG Converter](/svg2png_tool)
 - [Angle Simulator: A Follow-Up — Intersection Calculations with SymPy](/spiral_2)

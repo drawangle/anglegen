@@ -40,3 +40,20 @@
     min-height: 950px; /* スマホでは縦長になるため高さを少し増やす */
   }
 }
+
+/* 通常のコードブロック */
+pre,
+code.highlighter-rouge,
+div.highlighter-rouge {
+  border-radius: 12px;
+}
+
+/* シンタックスハイライト（Rouge）が使われる場合の枠・背景 */
+div.highlight {
+  border-radius: 12px;
+  overflow: hidden; /* 中身の背景色が角からはみ出すのを防ぐ */
+}
+
+div.highlight pre {
+  border-radius: 12px;
+}

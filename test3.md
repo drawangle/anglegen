@@ -17,6 +17,19 @@ title: "角度シミュレーター"
 
 
 
+<div style="display: flex; align-items: center; gap: 8px; overflow-x: auto;">
+  <svg width="100" height="100" viewBox="0 0 100 100" style="flex: 0 0 100px;">
+    <circle cx="50" cy="50" r="40" fill="#4a90e2" />
+  </svg>
+  <span style="flex-shrink: 0;">左図の説明文</span>
+
+  <svg width="100" height="100" viewBox="0 0 100 100" style="flex: 0 0 100px;">
+    <rect x="15" y="15" width="70" height="70" fill="#50e3c2" />
+  </svg>
+  <span style="flex-shrink: 0;">右図の説明文</span>
+</div>
+
+
 
 
 Text that is not a quote
